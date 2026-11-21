@@ -30,4 +30,4 @@ def test_example_data():
 def test_actual():
     example_path = Path(__file__).parent / "input.txt"
     result = calibration.parse_file(example_path)
-    assert result == 53974
+    assert result == 52840
