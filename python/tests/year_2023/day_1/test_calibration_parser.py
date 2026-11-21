@@ -14,6 +14,7 @@ from year_2023.day_1 import calibration_parser, calibration
     ("xtwone3four", 24),
     ("zoneight234", 14),
     ("twone", 21),
+    ("pxfvghsvtxsevenfivesevenninecck7onenine", 79),
 ])
 def test_calibration(input, expected):
     result = calibration_parser.parse(input)

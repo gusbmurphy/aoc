@@ -19,13 +19,14 @@ class _FirstAndLastFoundNumbers:
                 self._register_found(_FoundValueAndIndex(character, i))
 
     def find_number_strings_in(self, target: str):
-        for number_string in _NUMBER_STRINGS:
-            index_of_string = number_string.index_in(target)
+        for i in range(len(target)):
+            for number_string in _NUMBER_STRINGS:
+                index_of_string = number_string.index_in(target, i)
 
-            if index_of_string is not None:
-                self._register_found(
-                    _FoundValueAndIndex(number_string.value, index_of_string)
-                )
+                if index_of_string is not None:
+                    self._register_found(
+                        _FoundValueAndIndex(number_string.value, index_of_string)
+                    )
 
     def full_value(self) -> int:
         if self._first is None or self._last is None:
@@ -54,9 +55,9 @@ class _NumberString(NamedTuple):
     string: str
     value: int
 
-    def index_in(self, target: str) -> int | None:
+    def index_in(self, target: str, from_index: int) -> int | None:
         try:
-            return target.index(self.string)
+            return target.index(self.string, from_index)
         except ValueError:
             return None
 
