@@ -59,18 +59,13 @@ def parse(calibration_string: str) -> int:
         character = calibration_string[i]
         if character.isdigit():
             found.register_found(FoundValueAndIndex(character, i))
-        else:
-            found_number_string: NumberString | None = None
-            for number_string in _NUMBER_STRINGS:
-                if found_number_string:
-                    break
 
-                index_of_string = number_string.index_in(calibration_string)
+    for number_string in _NUMBER_STRINGS:
+        index_of_string = number_string.index_in(calibration_string)
 
-                if index_of_string == i:
-                    found_number_string = number_string
-
-            if found_number_string:
-                found.register_found(FoundValueAndIndex(found_number_string.value, i))
+        if index_of_string is not None:
+            found.register_found(
+                FoundValueAndIndex(number_string.value, index_of_string)
+            )
 
     return found.full_value()
