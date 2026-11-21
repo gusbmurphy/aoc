@@ -34,6 +34,13 @@ class FirstAndLastFoundNumbers:
     _first: FoundValueAndIndex | None = None
     _last: FoundValueAndIndex | None = None
 
+
+    def find_digits_in(self, target: str):
+        for i in range(len(target)):
+            character = target[i]
+            if character.isdigit():
+                self.register_found(FoundValueAndIndex(character, i))
+
     def register_found(self, found: FoundValueAndIndex):
         if not self._first:
             self._first = found
@@ -54,11 +61,7 @@ class FirstAndLastFoundNumbers:
 
 def parse(calibration_string: str) -> int:
     found = FirstAndLastFoundNumbers()
-
-    for i in range(len(calibration_string)):
-        character = calibration_string[i]
-        if character.isdigit():
-            found.register_found(FoundValueAndIndex(character, i))
+    found.find_digits_in(calibration_string)
 
     for number_string in _NUMBER_STRINGS:
         index_of_string = number_string.index_in(calibration_string)
