@@ -34,14 +34,28 @@ class FirstAndLastFoundNumbers:
     _first: FoundValueAndIndex | None = None
     _last: FoundValueAndIndex | None = None
 
-
     def find_digits_in(self, target: str):
         for i in range(len(target)):
             character = target[i]
             if character.isdigit():
-                self.register_found(FoundValueAndIndex(character, i))
+                self._register_found(FoundValueAndIndex(character, i))
 
-    def register_found(self, found: FoundValueAndIndex):
+    def find_number_strings_in(self, target: str):
+        for number_string in _NUMBER_STRINGS:
+            index_of_string = number_string.index_in(target)
+
+            if index_of_string is not None:
+                self._register_found(
+                    FoundValueAndIndex(number_string.value, index_of_string)
+                )
+
+    def full_value(self) -> int:
+        if self._first is None or self._last is None:
+            raise Exception(f'Could not find digits')
+
+        return int(str(self._first.value) + str(self._last.value))
+
+    def _register_found(self, found: FoundValueAndIndex):
         if not self._first:
             self._first = found
         elif found.index < self._first.index:
@@ -52,23 +66,9 @@ class FirstAndLastFoundNumbers:
         elif found.index > self._last.index:
             self._last = found
 
-    def full_value(self) -> int:
-        if self._first is None or self._last is None:
-            raise Exception(f'Could not find digits')
-
-        return int(str(self._first.value) + str(self._last.value))
-
 
 def parse(calibration_string: str) -> int:
     found = FirstAndLastFoundNumbers()
     found.find_digits_in(calibration_string)
-
-    for number_string in _NUMBER_STRINGS:
-        index_of_string = number_string.index_in(calibration_string)
-
-        if index_of_string is not None:
-            found.register_found(
-                FoundValueAndIndex(number_string.value, index_of_string)
-            )
-
+    found.find_number_strings_in(calibration_string)
     return found.full_value()
