@@ -1,33 +1,11 @@
 from typing import NamedTuple
 
 
-class _NumberString(NamedTuple):
-    string: str
-    value: int
-
-    def index_in(self, target: str) -> int | None:
-        try:
-            return target.index(self.string)
-        except ValueError:
-            return None
-
-
-_NUMBER_STRINGS = (
-    _NumberString("one", 1),
-    _NumberString("two", 2),
-    _NumberString("three", 3),
-    _NumberString("four", 4),
-    _NumberString("five", 5),
-    _NumberString("six", 6),
-    _NumberString("seven", 7),
-    _NumberString("eight", 8),
-    _NumberString("nine", 9),
-)
-
-
-class _FoundValueAndIndex(NamedTuple):
-    value: str | int
-    index: int
+def parse(calibration_string: str) -> int:
+    found = _FirstAndLastFoundNumbers()
+    found.find_digits_in(calibration_string)
+    found.find_number_strings_in(calibration_string)
+    return found.full_value()
 
 
 class _FirstAndLastFoundNumbers:
@@ -67,8 +45,30 @@ class _FirstAndLastFoundNumbers:
             self._last = found
 
 
-def parse(calibration_string: str) -> int:
-    found = _FirstAndLastFoundNumbers()
-    found.find_digits_in(calibration_string)
-    found.find_number_strings_in(calibration_string)
-    return found.full_value()
+class _FoundValueAndIndex(NamedTuple):
+    value: str | int
+    index: int
+
+
+class _NumberString(NamedTuple):
+    string: str
+    value: int
+
+    def index_in(self, target: str) -> int | None:
+        try:
+            return target.index(self.string)
+        except ValueError:
+            return None
+
+
+_NUMBER_STRINGS = (
+    _NumberString("one", 1),
+    _NumberString("two", 2),
+    _NumberString("three", 3),
+    _NumberString("four", 4),
+    _NumberString("five", 5),
+    _NumberString("six", 6),
+    _NumberString("seven", 7),
+    _NumberString("eight", 8),
+    _NumberString("nine", 9),
+)
