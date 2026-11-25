@@ -1,4 +1,4 @@
-from year_2023.day_2 import CubeGameBag, CubeGame, CubeGameRound
+from year_2023.day_2.cube_game import CubeGameBag, CubeGameRound, CubeGame
 
 
 def test_a_game_never_revealing_too_many_cubes_is_possible():
