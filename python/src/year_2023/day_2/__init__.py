@@ -7,6 +7,10 @@ class CubeGameBag(NamedTuple):
     green: int
 
     def game_is_possible(self, game: CubeGame) -> bool:
+        for r in game.rounds:
+            if r.blue > self.blue or r.red > self.red or r.green > self.green:
+                return False
+
         return True
 
 class CubeGameRound(NamedTuple):
@@ -14,7 +18,5 @@ class CubeGameRound(NamedTuple):
     red: int
     green: int
 
-class CubeGame:
-    @staticmethod
-    def with_rounds(*rounds: CubeGameRound):
-        return CubeGame()
+class CubeGame(NamedTuple):
+    rounds: list[CubeGameRound]
