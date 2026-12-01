@@ -30,12 +30,8 @@ public class CommonIds {
 
         @Override
         public BiConsumer<HashMap<Integer, Integer>, Integer> accumulator() {
-            return (map, next) -> map.compute(next, (k, current) -> {
-                if (current == null) {
-                    return 1;
-                }
-                return current + 1;
-            });
+            return (map, next) ->
+                    map.compute(next, (k, current) -> (current == null) ? 1 : current + 1);
         }
 
         @Override
