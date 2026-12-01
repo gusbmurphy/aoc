@@ -9,7 +9,7 @@ public class CommonIdsTest {
 
     @Test
     void findsTheThreeMostCommonIds() {
-        var ids = List.of(1, 2, 3);
+        var ids = List.of(1, 1, 2, 2, 3, 3, 4);
         var result = CommonIds.topThree(ids);
         Assertions.assertEquals(List.of(1, 2, 3), result);
     }
