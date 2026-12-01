@@ -55,7 +55,7 @@ public class CommonIds {
 
         @Override
         public Set<Characteristics> characteristics() {
-            return Set.of();
+            return Set.of(Characteristics.UNORDERED, Characteristics.CONCURRENT);
         }
     }
 }
