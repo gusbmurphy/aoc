@@ -1,7 +1,6 @@
 package com.gusmurphy.fun.aoc.year2025.day7;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 public class BeamSplitterSolverTest {
