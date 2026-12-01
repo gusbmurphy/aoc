@@ -9,17 +9,17 @@ import java.util.stream.Collector;
 
 public class CommonIds {
     public static List<Integer> topThreeMostCommon(List<Integer> ids) {
-        return ids.stream().collect(new IdCollector(Map.Entry.comparingByValue(Comparator.reverseOrder())));
+        return ids.stream().collect(new ThreeIdCollector(Map.Entry.comparingByValue(Comparator.reverseOrder())));
     }
 
     public static List<Integer> topThreeLeastCommon(List<Integer> ids) {
-        return ids.stream().collect(new IdCollector(Map.Entry.comparingByValue()));
+        return ids.stream().collect(new ThreeIdCollector(Map.Entry.comparingByValue()));
     }
 
-    private static class IdCollector implements Collector<Integer, HashMap<Integer, Integer>, List<Integer>> {
+    private static class ThreeIdCollector implements Collector<Integer, HashMap<Integer, Integer>, List<Integer>> {
         private final Comparator<Map.Entry<Integer, Integer>> entryComparator;
 
-        public IdCollector(Comparator<Map.Entry<Integer, Integer>> entryComparator) {
+        public ThreeIdCollector(Comparator<Map.Entry<Integer, Integer>> entryComparator) {
             this.entryComparator = entryComparator;
         }
 
