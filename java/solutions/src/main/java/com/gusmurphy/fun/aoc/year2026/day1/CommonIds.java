@@ -9,14 +9,20 @@ import java.util.stream.Collector;
 
 public class CommonIds {
     public static List<Integer> topThreeMostCommon(List<Integer> ids) {
-        return ids.stream().collect(new MostCommonIdCollector());
+        return ids.stream().collect(new IdCollector(Map.Entry.comparingByValue(Comparator.reverseOrder())));
     }
 
     public static List<Integer> topThreeLeastCommon(List<Integer> ids) {
-        return ids.stream().collect(new LeastCommonIdCollector());
+        return ids.stream().collect(new IdCollector(Map.Entry.comparingByValue()));
     }
 
-    private static class MostCommonIdCollector implements Collector<Integer, HashMap<Integer, Integer>, List<Integer>> {
+    private static class IdCollector implements Collector<Integer, HashMap<Integer, Integer>, List<Integer>> {
+        private final Comparator<Map.Entry<Integer, Integer>> entryComparator;
+
+        public IdCollector(Comparator<Map.Entry<Integer, Integer>> entryComparator) {
+            this.entryComparator = entryComparator;
+        }
+
         @Override
         public Supplier<HashMap<Integer, Integer>> supplier() {
             return HashMap::new;
@@ -45,48 +51,7 @@ public class CommonIds {
             return map -> map
                     .entrySet()
                     .stream()
-                    .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-                    .limit(3)
-                    .map(Map.Entry::getKey)
-                    .toList();
-        }
-
-        @Override
-        public Set<Characteristics> characteristics() {
-            return Set.of();
-        }
-    }
-
-    private static class LeastCommonIdCollector implements Collector<Integer, HashMap<Integer, Integer>, List<Integer>> {
-        @Override
-        public Supplier<HashMap<Integer, Integer>> supplier() {
-            return HashMap::new;
-        }
-
-        @Override
-        public BiConsumer<HashMap<Integer, Integer>, Integer> accumulator() {
-            return (map, next) -> map.compute(next, (k, current) -> {
-                if (current == null) {
-                    return 1;
-                }
-                return current + 1;
-            });
-        }
-
-        @Override
-        public BinaryOperator<HashMap<Integer, Integer>> combiner() {
-            return (left, right) -> {
-                left.putAll(right);
-                return left;
-            };
-        }
-
-        @Override
-        public Function<HashMap<Integer, Integer>, List<Integer>> finisher() {
-            return map -> map
-                    .entrySet()
-                    .stream()
-                    .sorted(Map.Entry.comparingByValue())
+                    .sorted(entryComparator)
                     .limit(3)
                     .map(Map.Entry::getKey)
                     .toList();
