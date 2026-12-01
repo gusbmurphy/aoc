@@ -1,0 +1,16 @@
+package com.gusmurphy.fun.aoc.year2026.day1;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+public class CommonIdsTest {
+
+    @Test
+    void findsTheThreeMostCommonIds() {
+        var ids = List.of(1, 2, 3);
+        var result = CommonIds.topThree(ids);
+        Assertions.assertEquals(List.of(1, 2, 3), result);
+    }
+}
